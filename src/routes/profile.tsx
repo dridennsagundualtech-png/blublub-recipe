@@ -34,7 +34,6 @@ function Profile() {
       <div className="card-bubbly bg-peach p-5">
         <p className="text-sm font-bold">{level}</p>
         <p className="font-display text-3xl font-bold">{done} / {recipes.length} cooked</p>
-        <p className="mt-1 text-xs">Intermediate unlocks at 2 · Advanced unlocks at 5</p>
       </div>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Favorites ❤️</h2>

@@ -38,12 +38,6 @@ export const toggleFav = (id: string) => update((s) => ({ ...s, favorites: s.fav
 export const toggleShop = (id: string) => update((s) => ({ ...s, shopping: s.shopping.includes(id) ? s.shopping.filter((x) => x !== id) : [...s.shopping, id] }));
 export const logEaten = (recipeId: string, kcal: number) => update((s) => ({ ...s, log: [...s.log, { id: crypto.randomUUID(), recipeId, date: today(), kcal }] }));
 
-/** Unlock rule: Beginner always; Intermediate after 2 completed; Advanced after 5 completed. */
-export function isUnlocked(difficulty: string, completedCount: number) {
-  if (difficulty === "Intermediate") return completedCount >= 2;
-  if (difficulty === "Advanced") return completedCount >= 5;
-  return true;
-}
 export function scaleQty(qty: number, from: number, to: number) {
   return Math.round(((qty * to) / from) * 100) / 100;
 }
