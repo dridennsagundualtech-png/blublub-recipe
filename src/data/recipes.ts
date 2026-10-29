@@ -52,6 +52,8 @@ export const categories: { id: Category; name: string; emoji: string; image: str
 const recipeImgs = import.meta.glob<string>("../assets/recipes/*.jpg", { eager: true, import: "default" });
 export const recipeImage = (r: { id: string; category: Category }) =>
   recipeImgs[`../assets/recipes/${r.id}.jpg`] ?? categoryImage(r.category);
+const stepImgs = import.meta.glob<string>("../assets/steps/*.jpg", { eager: true, import: "default" });
+export const stepImage = (recipeId: string, index: number) => stepImgs[`../assets/steps/${recipeId}-${index + 1}.jpg`];
 export const categoryImage = (c: Category) => categories.find((x) => x.id === c)!.image;
 
 const i = (name: string, qty: number, unit: string, metric: number, metricUnit: string, section: Section): Ingredient => ({
