@@ -1,8 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { categoryImage, getRecipe, isLight } from "@/data/recipes";
-import { isUnlocked, logEaten, scaleQty, toggleFav, toggleShop, useStore } from "@/lib/store";
-import { Mascot } from "@/components/Mascot";
+import { recipeImage, getRecipe, isLight } from "@/data/recipes";
+import { logEaten, scaleQty, toggleFav, toggleShop, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/recipes/$id")({
   loader: ({ params }) => {
@@ -28,7 +27,6 @@ function Detail() {
   const [serv, setServ] = useState(r.servings);
   const [metric, setMetric] = useState(false);
   const [checked, setChecked] = useState<number[]>([]);
-  const unlocked = isUnlocked(r.difficulty, Object.keys(s.completed).length);
   const swap = r.lighterSwap ? getRecipe(r.lighterSwap) : undefined;
   const fav = s.favorites.includes(r.id);
   const inList = s.shopping.includes(r.id);
@@ -36,7 +34,7 @@ function Detail() {
   return (
     <div>
       <div className="relative h-64">
-        <img src={categoryImage(r.category)} alt={r.name} className="h-full w-full rounded-b-[2.5rem] object-cover" />
+        <img src={recipeImage(r)} alt={r.name} className="h-full w-full rounded-b-[2.5rem] object-cover" />
         <Link to="/recipes" search={{ cat: undefined }} className="glass-bar btn-pill absolute left-4 top-4 !p-2.5">←</Link>
         <button onClick={() => toggleFav(r.id)} className="glass-bar btn-pill absolute right-4 top-4 !p-2.5">{fav ? "❤️" : "🤍"}</button>
         <span className="absolute -bottom-7 left-6 grid h-16 w-16 place-items-center rounded-full bg-card text-4xl shadow-lg">{r.emoji}</span>
@@ -103,11 +101,7 @@ function Detail() {
           <p><b>🔁 Substitutes:</b> {r.subs}</p>
         </section>
 
-        {unlocked ? (
           <Link to="/cook/$id" params={{ id: r.id }} className="btn-pill btn-primary sticky bottom-24 w-full !py-4 text-lg">👩‍🍳 Start Cook Mode</Link>
-        ) : (
-          <Mascot msg={`Cook ${r.difficulty === "Advanced" ? 5 : 2} recipes to unlock ${r.difficulty} dishes. Almost there, chef!`} />
-        )}
       </div>
     </div>
   );

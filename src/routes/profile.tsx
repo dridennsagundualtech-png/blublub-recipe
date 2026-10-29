@@ -3,6 +3,7 @@ import { getRecipe, recipes, type Section } from "@/data/recipes";
 import { toggleShop, useStore } from "@/lib/store";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Mascot } from "@/components/Mascot";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -31,10 +32,10 @@ function Profile() {
   return (
     <div className="space-y-6 px-5 pt-6">
       <h1 className="text-3xl font-bold">My Kitchen 🧑‍🍳</h1>
+      <ThemeToggle />
       <div className="card-bubbly bg-peach p-5">
         <p className="text-sm font-bold">{level}</p>
         <p className="font-display text-3xl font-bold">{done} / {recipes.length} cooked</p>
-        <p className="mt-1 text-xs">Intermediate unlocks at 2 · Advanced unlocks at 5</p>
       </div>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Favorites ❤️</h2>
