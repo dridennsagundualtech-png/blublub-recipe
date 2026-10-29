@@ -14,6 +14,9 @@ import { Route as LearnRouteImport } from './routes/learn'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as TrackerRouteImport } from './routes/tracker'
 import { Route as CookIdRouteImport } from './routes/cook.$id'
+import { Route as MyRecipesIndexRouteImport } from './routes/my-recipes.index'
+import { Route as MyRecipesIdRouteImport } from './routes/my-recipes.$id'
+import { Route as MyRecipesNewRouteImport } from './routes/my-recipes.new'
 import { Route as RecipesIndexRouteImport } from './routes/recipes.index'
 import { Route as RecipesIdRouteImport } from './routes/recipes.$id'
 
@@ -42,6 +45,21 @@ const CookIdRoute = CookIdRouteImport.update({
   path: '/cook/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyRecipesIndexRoute = MyRecipesIndexRouteImport.update({
+  id: '/my-recipes/',
+  path: '/my-recipes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyRecipesIdRoute = MyRecipesIdRouteImport.update({
+  id: '/my-recipes/$id',
+  path: '/my-recipes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyRecipesNewRoute = MyRecipesNewRouteImport.update({
+  id: '/my-recipes/new',
+  path: '/my-recipes/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RecipesIndexRoute = RecipesIndexRouteImport.update({
   id: '/recipes/',
   path: '/recipes/',
@@ -59,7 +77,10 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/tracker': typeof TrackerRoute
   '/cook/$id': typeof CookIdRoute
+  '/my-recipes/$id': typeof MyRecipesIdRoute
+  '/my-recipes/new': typeof MyRecipesNewRoute
   '/recipes/$id': typeof RecipesIdRoute
+  '/my-recipes/': typeof MyRecipesIndexRoute
   '/recipes/': typeof RecipesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +89,10 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/tracker': typeof TrackerRoute
   '/cook/$id': typeof CookIdRoute
+  '/my-recipes/$id': typeof MyRecipesIdRoute
+  '/my-recipes/new': typeof MyRecipesNewRoute
   '/recipes/$id': typeof RecipesIdRoute
+  '/my-recipes': typeof MyRecipesIndexRoute
   '/recipes': typeof RecipesIndexRoute
 }
 export interface FileRoutesById {
@@ -78,7 +102,10 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/tracker': typeof TrackerRoute
   '/cook/$id': typeof CookIdRoute
+  '/my-recipes/$id': typeof MyRecipesIdRoute
+  '/my-recipes/new': typeof MyRecipesNewRoute
   '/recipes/$id': typeof RecipesIdRoute
+  '/my-recipes/': typeof MyRecipesIndexRoute
   '/recipes/': typeof RecipesIndexRoute
 }
 export interface FileRouteTypes {
@@ -89,7 +116,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/tracker'
     | '/cook/$id'
+    | '/my-recipes/$id'
+    | '/my-recipes/new'
     | '/recipes/$id'
+    | '/my-recipes/'
     | '/recipes/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,7 +128,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/tracker'
     | '/cook/$id'
+    | '/my-recipes/$id'
+    | '/my-recipes/new'
     | '/recipes/$id'
+    | '/my-recipes'
     | '/recipes'
   id:
     | '__root__'
@@ -107,7 +140,10 @@ export interface FileRouteTypes {
     | '/profile'
     | '/tracker'
     | '/cook/$id'
+    | '/my-recipes/$id'
+    | '/my-recipes/new'
     | '/recipes/$id'
+    | '/my-recipes/'
     | '/recipes/'
   fileRoutesById: FileRoutesById
 }
@@ -117,7 +153,10 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   TrackerRoute: typeof TrackerRoute
   CookIdRoute: typeof CookIdRoute
+  MyRecipesIdRoute: typeof MyRecipesIdRoute
+  MyRecipesNewRoute: typeof MyRecipesNewRoute
   RecipesIdRoute: typeof RecipesIdRoute
+  MyRecipesIndexRoute: typeof MyRecipesIndexRoute
   RecipesIndexRoute: typeof RecipesIndexRoute
 }
 
@@ -158,6 +197,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/my-recipes/': {
+      id: '/my-recipes/'
+      path: '/my-recipes'
+      fullPath: '/my-recipes/'
+      preLoaderRoute: typeof MyRecipesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-recipes/$id': {
+      id: '/my-recipes/$id'
+      path: '/my-recipes/$id'
+      fullPath: '/my-recipes/$id'
+      preLoaderRoute: typeof MyRecipesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-recipes/new': {
+      id: '/my-recipes/new'
+      path: '/my-recipes/new'
+      fullPath: '/my-recipes/new'
+      preLoaderRoute: typeof MyRecipesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recipes/': {
       id: '/recipes/'
       path: '/recipes'
@@ -181,7 +241,10 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   TrackerRoute: TrackerRoute,
   CookIdRoute: CookIdRoute,
+  MyRecipesIdRoute: MyRecipesIdRoute,
+  MyRecipesNewRoute: MyRecipesNewRoute,
   RecipesIdRoute: RecipesIdRoute,
+  MyRecipesIndexRoute: MyRecipesIndexRoute,
   RecipesIndexRoute: RecipesIndexRoute,
 }
 export const routeTree = rootRouteImport
