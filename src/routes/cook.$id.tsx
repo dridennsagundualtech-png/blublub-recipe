@@ -91,8 +91,8 @@ function Cook() {
     );
   }
 
-  const step = r.steps[i];
-  const used = r.ingredients.filter((ing) => step.text.toLowerCase().includes(ing.name.split(/[ ,(]/)[0].toLowerCase()));
+  const step = r.steps[i]!;
+  const used = r.ingredients.filter((ing) => step.text.toLowerCase().includes((ing.name.split(/[ ,(]/)[0] ?? "").toLowerCase()));
   const basic = step.basic ? getBasic(step.basic) : undefined;
 
   return (

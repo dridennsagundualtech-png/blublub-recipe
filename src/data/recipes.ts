@@ -18,8 +18,8 @@ export interface Step {
   text: string;
   tip: string;
   emoji: string;
-  timerMin?: number;
-  basic?: string;
+  timerMin?: number | undefined;
+  basic?: string | undefined;
 }
 export interface Recipe {
   id: string;
@@ -40,7 +40,7 @@ export interface Recipe {
   steps: Step[];
   where: string;
   subs: string;
-  lighterSwap?: string;
+  lighterSwap?: string | undefined;
 }
 
 export const categories: { id: Category; name: string; emoji: string; image: string; tagline: string }[] = [
