@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { categories, recipes, type Category } from "@/data/recipes";
 import { RecipeCard } from "@/components/RecipeCard";
@@ -40,7 +40,10 @@ function Recipes() {
   const chip = (on: boolean) => `btn-pill !px-3 !py-1.5 text-xs ${on ? "btn-primary" : "bg-muted"}`;
   return (
     <div className="space-y-4 px-5 pt-6">
-      <h1 className="text-3xl font-bold">Recipes 📖</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-bold">Recipes 📖</h1>
+        <Link to="/my-recipes" className="btn-pill bg-butter !px-4 !py-2 text-sm">✍️ My Recipes</Link>
+      </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name or ingredients (e.g. chicken, ginger)"
         className="w-full rounded-full border bg-card px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-ring" />
       <div className="flex gap-2 overflow-x-auto pb-1">
