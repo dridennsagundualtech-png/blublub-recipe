@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Recipe content lives in src/data/*.ts and personal progress in localStorage (src/lib/store.ts) until Lovable Cloud is enabled; keeps v1 offline-friendly for the planned APK.
+- User-written recipes (with photos) live in IndexedDB via src/lib/myRecipes.ts, separate from the built-in recipe data; photos are too big for localStorage.
