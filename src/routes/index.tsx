@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
 function Home() {
   const s = useStore();
   const eaten = s.log.filter((l) => l.date === today()).reduce((a, b) => a + b.kcal, 0);
-  const picks = ["chicken-adobo", "pandesal", "sinigang-isda", "leche-flan"].map((id) => recipes.find((r) => r.id === id)!);
+  const picks = ["chicken-adobo", "banana-bread", "sinigang-isda", "choco-crinkles"].map((id) => recipes.find((r) => r.id === id)!);
   return (
     <div className="space-y-6 px-5 pt-6">
       <header>
