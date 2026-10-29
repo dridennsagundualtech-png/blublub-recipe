@@ -5,7 +5,7 @@ import { RecipeCard } from "@/components/RecipeCard";
 import { Mascot } from "@/components/Mascot";
 
 export const Route = createFileRoute("/recipes/")({
-  validateSearch: (s: Record<string, unknown>): { cat?: Category } => (s.cat ? { cat: s.cat as Category } : {}),
+  validateSearch: (s: Record<string, unknown>): { cat?: Category | undefined } => (s.cat ? { cat: s.cat as Category } : {}),
   head: () => ({
     meta: [
       { title: "Recipes | Luto Lab" },
