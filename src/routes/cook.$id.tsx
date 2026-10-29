@@ -97,8 +97,8 @@ function Cook() {
 
   return (
     <div className="flex min-h-screen flex-col px-5 pb-6 pt-5"
-      onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); }}>
+      onTouchStart={(e) => (touch.current = e.touches[0]?.clientX ?? 0)}
+      onTouchEnd={(e) => { const dx = (e.changedTouches[0]?.clientX ?? 0) - touch.current; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); }}>
       <div className="flex items-center gap-3">
         <Link to="/recipes/$id" params={{ id: r.id }} className="btn-pill bg-muted !p-2.5">✕</Link>
         <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
