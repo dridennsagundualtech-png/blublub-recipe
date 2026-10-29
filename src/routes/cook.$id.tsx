@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { getRecipe } from "@/data/recipes";
+import { getRecipe, stepImage } from "@/data/recipes";
 import { getBasic } from "@/data/basics";
 import { update } from "@/lib/store";
 import { Mascot } from "@/components/Mascot";
@@ -107,7 +107,11 @@ function Cook() {
         <span className="text-sm font-bold">{i + 1}/{r.steps.length}</span>
       </div>
       <div key={i} className="animate-slide flex flex-1 flex-col gap-5 pt-6" style={{ ["--dir" as string]: `${dir * 40}px` }}>
-        <div className="card-bubbly grid aspect-[4/3] place-items-center bg-peach text-[7rem]">{step.emoji}</div>
+        {stepImage(r.id, i) ? (
+          <img src={stepImage(r.id, i)} alt={step.text} className="card-bubbly aspect-[4/3] w-full object-cover" />
+        ) : (
+          <div className="card-bubbly grid aspect-[4/3] place-items-center bg-peach text-[7rem]">{step.emoji}</div>
+        )}
         <p className="font-display text-2xl font-semibold leading-snug">{step.text}</p>
         {used.length > 0 && (
           <div className="flex flex-wrap gap-2">{used.map((u) => <span key={u.name} className="rounded-full bg-butter px-3 py-1 text-sm font-bold">🥄 {u.name}</span>)}</div>
