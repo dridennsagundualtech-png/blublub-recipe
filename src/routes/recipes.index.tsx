@@ -5,7 +5,7 @@ import { RecipeCard } from "@/components/RecipeCard";
 import { Mascot } from "@/components/Mascot";
 
 export const Route = createFileRoute("/recipes/")({
-  validateSearch: (s: Record<string, unknown>): { cat?: Category | undefined } => (s.cat ? { cat: s.cat as Category } : {}),
+  validateSearch: (s: Record<string, unknown>): { cat?: Category | undefined } => (s["cat"] ? { cat: s["cat"] as Category } : {}),
   head: () => ({
     meta: [
       { title: "Recipes | Luto Lab" },
@@ -32,7 +32,7 @@ function Recipes() {
   const terms = q.toLowerCase().split(",").map((t) => t.trim()).filter(Boolean);
   const list = recipes.filter((r) => {
     if (cat && r.category !== cat) return false;
-    const rg = ranges[range];
+    const rg = ranges[range]!;
     if (r.kcal < rg.min || r.kcal >= rg.max) return false;
     if (!terms.length) return true;
     return terms.every((t) => r.name.toLowerCase().includes(t) || r.ingredients.some((i) => i.name.toLowerCase().includes(t)));
