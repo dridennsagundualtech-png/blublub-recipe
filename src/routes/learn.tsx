@@ -10,6 +10,8 @@ export const Route = createFileRoute("/learn")({
       { name: "description", content: "Short lessons on knife cuts, measuring flour, kneading, proofing, doneness and sautéing." },
       { property: "og:title", content: "Kitchen Basics | Luto Lab" },
       { property: "og:description", content: "Learn the foundations of cooking and baking." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Learn,

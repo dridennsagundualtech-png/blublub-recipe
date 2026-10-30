@@ -28,7 +28,7 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
   tinola: [
     g("Soften the aromatics", ["Heat {7} in a pot over medium heat.", "Add {1}, {2} and {3}. Stir until the onion is soft and the ginger smells fragrant."]),
     g("Add the chicken", ["Add {0} and {6}. Turn the pieces to coat them in the aromatics.", "Start the 5-minute timer when the chicken goes into the hot pot. Stir occasionally until the outside turns opaque; it is not fully cooked yet."], 1, "When the chicken is added to the hot pot."),
-    g("Simmer chicken and papaya", ["Pour in 6 cups water (for the original batch; adjust for your servings) and add {4}.", "Bring to a boil, then reduce to a gentle simmer. Start the 25-minute timer now.", "Check the chicken reaches 74°C in its thickest part and the papaya is fork-tender; continue cooking if needed."], 1, "Once the chicken and papaya broth is gently simmering."),
+    g("Simmer chicken and papaya", ["Pour in {water:6} and add {4}.", "Bring to a boil, then reduce to a gentle simmer. Start the 25-minute timer now.", "Check the chicken reaches 74°C in its thickest part and the papaya is fork-tender; continue cooking if needed."], 1, "Once the chicken and papaya broth is gently simmering."),
     g("Finish with leaves", ["Add {5} to the hot soup and stir gently.", "Turn off the heat once the leaves wilt, then serve."]),
   ],
   "kare-kare": [
@@ -40,7 +40,7 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
   "pancit-canton": [
     g("Sauté the aromatics", ["Heat {8} over medium heat. Add {6} and stir until lightly golden.", "Add {7} and cook until softened."]),
     g("Cook the chicken", ["Add {1} and spread it out in the hot pan.", "Start the 5-minute timer as the chicken begins frying. Stir occasionally and cook until the thickest pieces reach 74°C."], 1, "When the chicken starts frying in the hot pan."),
-    g("Add the cooking liquid", ["Pour in 2 cups water (for the original batch; adjust for your servings), {4} and {5}.", "Stir and bring the liquid to a boil."]),
+    g("Add the cooking liquid", ["Pour in {water:2}, {4} and {5}.", "Stir and bring the liquid to a boil."]),
     g("Toss noodles and vegetables", ["Add {0}, {2} and {3} to the boiling liquid.", "Start the 5-minute timer now. Toss gently with tongs as the noodles soften.", "Continue until the noodles are tender and the liquid is absorbed; add a splash of water if needed."], 0, "Once the noodles and vegetables are in the boiling liquid."),
   ],
   "lumpiang-shanghai": [
@@ -49,14 +49,14 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
     g("Fry in batches", ["Heat {7} in a deep pan to about 170–175°C. Carefully add a few rolls without crowding.", "Start the 6-minute timer after the rolls enter the hot oil. Turn as needed until golden.", "Check the pork filling reaches 71°C; fry longer if needed. Drain on a rack and repeat for each batch."], 1, "After each batch of rolls is placed in the hot oil."),
   ],
   "ginisang-monggo": [
-    g("Soften the beans", ["Rinse {0}; put in a pot with 6 cups water (for the original batch; adjust for servings).",
+    g("Soften the beans", ["Rinse {0}; put in a pot with {water:6}.",
       "Bring to a boil, lower to a gentle simmer and start the 35-minute timer.", "Simmer until the beans soften and split. Add water if needed."], 1, "Once the beans and water are gently simmering."),
     g("Cook the pork base", ["Heat {7} in a pan. Soften {3}, {4} and {2} over medium heat.", "Add {1} and start the 8-minute timer as it begins frying. Stir until browned and cooked through."], 1, "When the pork is added to the hot pan, after softening the aromatics."),
     g("Combine and finish", ["Add the cooked beans and their broth to the pork. Stir in {6}.", "Return to a gentle simmer and start the 5-minute timer. Stir occasionally.", "Add {5} near the end and cook until wilted."], 1, "When the combined beans and pork return to a gentle simmer."),
   ],
   pinakbet: [
     g("Render pork and soften aromatics", ["Place {0} in a pan over medium heat. Start the 8-minute timer as the pork starts sizzling.", "Turn until fat renders and the pork browns. Add {6} and {7}; stir until softened."], 0, "When the pork begins sizzling in the pan."),
-    g("Give squash a head start", ["Add {1} and 1 cup water (for the original batch; adjust for servings).",
+    g("Give squash a head start", ["Add {1} and {water:1}.",
       "Cover, bring to a gentle simmer and start the 6-minute timer. Squash should start softening, not fall apart."], 1, "When the covered squash and water begin gently simmering."),
     g("Steam the remaining vegetables", ["Slice {2} and {3}; add them with {4} and {5}.", "Cover and start the 6-minute timer once the pan is simmering again.", "Gently shake the pan occasionally. Check all vegetables are tender before turning off the heat."], 1, "After adding the remaining vegetables and returning the covered pan to a simmer."),
   ],
@@ -73,7 +73,7 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
   ],
   "arroz-caldo": [
     g("Start the chicken base", ["Heat {7} in a pot and sauté {2}, {3} and {4} over medium heat.", "Add {0} and start the 5-minute timer. Turn the pieces until the outside becomes opaque."], 1, "When the chicken is added to the hot aromatics."),
-    g("Toast rice and add water", ["Stir in {1} and cook, stirring, for about 1 minute.", "Pour in 8 cups water (for the original batch; adjust for servings) and stir to loosen the bottom."]),
+    g("Toast rice and add water", ["Stir in {1} and cook, stirring, for about 1 minute.", "Pour in {water:8} and stir to loosen the bottom."]),
     g("Simmer into porridge", ["Bring to a boil, lower to a gentle simmer and start the 35-minute timer.", "Stir often so the rice does not stick. Add water if the porridge becomes too thick.", "Check the rice is soft and the chicken reaches 74°C. Stir in {5} and {6}; serve."], 0, "When the rice and chicken broth begin gently simmering."),
   ],
   pandesal: [
@@ -147,7 +147,7 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
   ],
   "light-pinakbet": [
     g("Make the tomato base", ["Heat {7} over medium heat and sauté {6} until fragrant.", "Chop {4}, add to the pan, and stir until soft and saucy."]),
-    g("Cook the squash first", ["Add {0} and ½ cup water (for the original batch; adjust for servings).",
+    g("Cook the squash first", ["Add {0} and {water:0.5}.",
       "Cover and bring to a gentle simmer. Start the 6-minute timer when bubbling gently."], 1, "When the covered squash and water reach a gentle simmer."),
     g("Add remaining vegetables", ["Slice {1}, trim {2}, and cut {3} into bite-sized lengths. Add them with {5}.", "Cover and start the 6-minute timer when simmering resumes.", "Check the vegetables are tender; add a splash of water or extra time if needed."], 1, "After adding the vegetables and returning the covered pan to a simmer."),
   ],
@@ -172,7 +172,7 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
   ],
   "chicken-arroz-light": [
     g("Start the chicken base", ["Heat {6} over medium heat; sauté {2} and {3} until fragrant.", "Add {0} and start the 5-minute timer. Turn until the outside becomes opaque."], 1, "When the chicken enters the hot pan after sautéing the aromatics."),
-    g("Simmer the brown rice", ["Add {1} and 8 cups water (for the original batch; adjust for servings).",
+    g("Simmer the brown rice", ["Add {1} and {water:8}.",
       "Bring to a boil, lower to a gentle simmer and start the 45-minute timer.", "Stir regularly and add water if thick. Cook until rice is soft and chicken reaches 74°C."], 1, "When the rice and chicken broth reach a gentle simmer."),
     g("Season and garnish", ["Stir in {4} and taste.", "Slice {5}, scatter over the porridge, and serve hot."]),
   ],
@@ -209,7 +209,11 @@ export const cookingGuides: Record<string, CookingGuide[]> = {
 };
 
 export function resolveAction(text: string, recipe: Recipe, servings = recipe.servings, metric = false) {
-  return text.replace(/\{(\d+)(?::([\d.]+))?\}/g, (_, index: string, fraction?: string) => {
+  const withWater = text.replace(/\{water:([\d.]+)\}/g, (_, cups: string) => {
+    const qty = scaleQty(Number(cups) * (metric ? 240 : 1), recipe.servings, servings);
+    return `${qty} ${metric ? "ml" : qty === 1 ? "cup" : "cups"} water`;
+  });
+  return withWater.replace(/\{(\d+)(?::([\d.]+))?\}/g, (_, index: string, fraction?: string) => {
     const ingredient = recipe.ingredients[Number(index)];
     if (!ingredient) throw new Error(`Unknown ingredient ${index} in ${recipe.id}`);
     const qty = scaleQty((metric ? ingredient.metric : ingredient.qty) * Number(fraction ?? 1), recipe.servings, servings);

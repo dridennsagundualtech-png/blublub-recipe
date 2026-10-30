@@ -9,7 +9,7 @@ describe("cooking guidance", () => {
       expect(guides?.length).toBe(recipe.steps.length);
       for (const guide of guides ?? []) {
         expect(guide.actions.length).toBeGreaterThan(1);
-        for (const action of guide.actions) expect(resolveAction(action, recipe)).not.toMatch(/\{\d/);
+        for (const action of guide.actions) expect(resolveAction(action, recipe)).not.toMatch(/\{(?:\d|water)/);
       }
     }
   });
@@ -40,5 +40,11 @@ describe("cooking guidance", () => {
     expect(remainingSeconds(900000, 120000)).toBe(13 * 60);
     expect(remainingSeconds(900000, 900000)).toBe(0);
     expect(remainingSeconds(900000, 920000)).toBe(0);
+  });
+  it("scales cooking water rather than asking the cook to recalculate it", () => {
+    const tinola = recipes.find((r) => r.id === "tinola");
+    if (!tinola) throw new Error("Missing tinola");
+    expect(resolveAction("Add {water:6}", tinola, 2)).toBe("Add 3 cups water");
+    expect(resolveAction("Add {water:6}", tinola, 2, true)).toBe("Add 720 ml water");
   });
 });

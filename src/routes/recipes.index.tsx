@@ -12,6 +12,8 @@ export const Route = createFileRoute("/recipes/")({
       { name: "description", content: "Browse Filipino, baking and light recipes. Search by name or ingredients you have." },
       { property: "og:title", content: "Recipes | Luto Lab" },
       { property: "og:description", content: "Filipino classics, baking and calorie-smart meals." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Recipes,

@@ -12,6 +12,8 @@ export const Route = createFileRoute("/profile")({
       { name: "description", content: "Your favorites, cooking progress and shopping list." },
       { property: "og:title", content: "My Kitchen | Luto Lab" },
       { property: "og:description", content: "Favorites, progress and shopping list." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Profile,
