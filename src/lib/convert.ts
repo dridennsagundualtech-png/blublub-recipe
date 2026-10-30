@@ -23,7 +23,8 @@ export const UNITS = [...Object.keys(VOLUME_ML), ...Object.keys(WEIGHT_G)];
 export function convert(amount: number, from: string, to: string, ingredient: string): number {
   const gPerCup = INGREDIENTS[ingredient] ?? 240;
   const gPerMl = gPerCup / 240;
-  const grams = from in VOLUME_ML ? amount * VOLUME_ML[from] * gPerMl : amount * WEIGHT_G[from];
-  const out = to in VOLUME_ML ? grams / gPerMl / VOLUME_ML[to] : grams / WEIGHT_G[to];
+  const vf = VOLUME_ML[from], vt = VOLUME_ML[to];
+  const grams = vf !== undefined ? amount * vf * gPerMl : amount * (WEIGHT_G[from] ?? 1);
+  const out = vt !== undefined ? grams / gPerMl / vt : grams / (WEIGHT_G[to] ?? 1);
   return Math.round(out * 100) / 100;
 }
