@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { categories, recipes } from "@/data/recipes";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Mascot } from "@/components/Mascot";
+import { Converter } from "@/components/Converter";
 import { today, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
@@ -41,6 +42,10 @@ function Home() {
             </Link>
           ))}
         </div>
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Kitchen tools 🧮</h2>
+        <Converter />
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Start here ✨</h2>
