@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { categories, recipes } from "@/data/recipes";
 import { RecipeCard } from "@/components/RecipeCard";
 import { Mascot } from "@/components/Mascot";
+import { Converter } from "@/components/Converter";
 import { today, useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/")({
