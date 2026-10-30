@@ -44,6 +44,10 @@ function Home() {
         </div>
       </section>
       <section className="space-y-3">
+        <h2 className="text-xl font-semibold">Kitchen tools 🧮</h2>
+        <Converter />
+      </section>
+      <section className="space-y-3">
         <h2 className="text-xl font-semibold">Start here ✨</h2>
         <div className="grid grid-cols-2 gap-3">{picks.map((r) => <RecipeCard key={r.id} r={r} />)}</div>
       </section>
