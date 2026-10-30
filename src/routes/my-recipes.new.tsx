@@ -1,3 +1,4 @@
+import { Bullets } from "@/components/Bullets";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { compressImage, getMy, saveMy, type MyStep } from "@/lib/myRecipes";
