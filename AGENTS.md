@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 - Recipe content lives in src/data/*.ts and personal progress in localStorage (src/lib/store.ts) until Lovable Cloud is enabled; keeps v1 offline-friendly for the planned APK.
 - User-written recipes (with photos) live in IndexedDB via src/lib/myRecipes.ts, separate from the built-in recipe data; photos are too big for localStorage.
+- Built-in Cook Mode uses reviewed action guides in src/data/cooking-guides.ts with indexed ingredient references and explicit timer start cues; this preserves serving-scaled quantities without guessing ingredient usage from prose. Timer deadlines and checklist state belong to the Cook Mode parent so navigating steps does not reset them.
