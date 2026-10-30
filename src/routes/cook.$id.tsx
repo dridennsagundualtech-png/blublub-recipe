@@ -12,8 +12,8 @@ import { Check, Clock, Pause, Play, RotateCcw, List } from "lucide-react";
 
 export const Route = createFileRoute("/cook/$id")({
   validateSearch: (search: Record<string, unknown>) => ({
-    servings: Number.isFinite(Number(search.servings)) && Number(search.servings) > 0 ? Number(search.servings) : undefined,
-    metric: search.metric === true || search.metric === "true",
+    servings: Number.isFinite(Number(search["servings"])) && Number(search["servings"]) > 0 ? Number(search["servings"]) : undefined,
+    metric: search["metric"] === true || search["metric"] === "true",
   }),
   loader: ({ params }) => { const r = getRecipe(params.id); if (!r) throw notFound(); return { name: r.name }; },
   head: ({ loaderData }) => ({

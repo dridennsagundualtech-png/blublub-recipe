@@ -5,8 +5,8 @@ export interface CookingGuide {
   title: string;
   actions: string[];
   /** Zero-based action that begins the timed activity, never preparation. */
-  timerAfter?: number;
-  timerStart?: string;
+  timerAfter?: number | undefined;
+  timerStart?: string | undefined;
 }
 
 const g = (title: string, actions: string[], timerAfter?: number, timerStart?: string): CookingGuide => ({ title, actions, timerAfter, timerStart });
