@@ -19,8 +19,6 @@ export const INGREDIENTS: Record<string, number> = {
   "Peanut butter": 258,
   "Coconut milk": 240,
   "Cooked rice": 158,
-  "Brown sugar (packed)": 220,
-  "Egg (1 large, ~50 g)": 0,
 };
 
 const VOLUME_ML: Record<string, number> = { cup: 240, tbsp: 15, tsp: 5, ml: 1, l: 1000 };
