@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { recipeImage, getRecipe, isLight } from "@/data/recipes";
 import { logEaten, scaleQty, toggleFav, toggleShop, useStore } from "@/lib/store";
+import { Converter } from "@/components/Converter";
 
 export const Route = createFileRoute("/recipes/$id")({
   loader: ({ params }) => {
@@ -26,6 +27,7 @@ function Detail() {
   const s = useStore();
   const [serv, setServ] = useState(r.servings);
   const [metric, setMetric] = useState(false);
+  const [calc, setCalc] = useState(false);
   const [checked, setChecked] = useState<number[]>([]);
   const swap = r.lighterSwap ? getRecipe(r.lighterSwap) : undefined;
   const fav = s.favorites.includes(r.id);
@@ -70,10 +72,15 @@ function Detail() {
         </section>
 
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Ingredients</h2>
-            <button onClick={() => setMetric(!metric)} className="btn-pill bg-muted !px-3 !py-1.5 text-xs">{metric ? "g / ml" : "cups / tbsp"} ⇄</button>
+          <h2 className="text-xl font-semibold">Ingredients</h2>
+          <div className="flex gap-2">
+            <div className="flex flex-1 rounded-full bg-muted p-1 text-sm font-bold">
+              <button onClick={() => setMetric(false)} className={`flex-1 rounded-full py-1.5 ${!metric ? "bg-primary text-primary-foreground" : ""}`}>🥄 Cups</button>
+              <button onClick={() => setMetric(true)} className={`flex-1 rounded-full py-1.5 ${metric ? "bg-primary text-primary-foreground" : ""}`}>⚖️ Grams</button>
+            </div>
+            <button onClick={() => setCalc(!calc)} className="btn-pill bg-butter !px-3 !py-1.5 text-sm">🧮 Calculator</button>
           </div>
+          {calc && <Converter />}
           <div className="flex items-center gap-3">
             <button onClick={() => setServ(Math.max(1, serv - 1))} className="btn-pill btn-primary !h-10 !w-10 !p-0">−</button>
             <span className="font-display text-lg font-bold">{serv} servings</span>

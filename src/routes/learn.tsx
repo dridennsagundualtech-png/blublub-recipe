@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { basics } from "@/data/basics";
 import { Mascot } from "@/components/Mascot";
+import { Converter } from "@/components/Converter";
 
 export const Route = createFileRoute("/learn")({
   head: () => ({
@@ -19,6 +20,7 @@ function Learn() {
     <div className="space-y-5 px-5 pt-6">
       <h1 className="text-3xl font-bold">Basics 🎓</h1>
       <Mascot size={72} msg="Master these and every recipe gets easier!" />
+      <Converter />
       {basics.map((b, idx) => (
         <article id={b.id} key={b.id} className={`card-bubbly scroll-mt-6 p-5 ${["bg-peach", "bg-butter", "bg-mint"][idx % 3]}`}>
           <div className="flex items-center gap-3"><span className="text-4xl">{b.emoji}</span><div><h2 className="text-xl font-semibold">{b.title}</h2><p className="text-sm">{b.summary}</p></div></div>
