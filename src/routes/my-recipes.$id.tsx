@@ -36,7 +36,7 @@ function View() {
         </div>
         {s ? (<>
           {s.photo && <img src={s.photo} alt="" className="max-h-80 w-full rounded-3xl object-cover" />}
-          <p className="font-display text-2xl font-bold leading-snug">{s.text}</p>
+          <Bullets items={s.text.split("\n")} className="font-display text-2xl font-bold leading-snug" />
           <div className="mt-auto flex gap-3">
             <button disabled={cook === 0} onClick={() => setCook(cook - 1)} className="btn-pill flex-1 bg-muted !py-4">← Back</button>
             <button onClick={() => setCook(cook + 1)} className="btn-pill btn-primary flex-1 !py-4">{cook + 1 === r.steps.length ? "Finish 🎉" : "Next →"}</button>
@@ -66,7 +66,7 @@ function View() {
       {r.ingredients.length > 0 && (
         <section className="card-bubbly mx-5 p-4">
           <h2 className="mb-2 text-xl font-bold">🧺 Ingredients</h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm">{r.ingredients.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <Bullets items={r.ingredients} className="text-sm" />
         </section>
       )}
       <section className="space-y-3 px-5">
@@ -75,7 +75,7 @@ function View() {
           <div key={i} className="card-bubbly space-y-2 p-4">
             <p className="font-display font-bold">Step {i + 1}</p>
             {s.photo && <img src={s.photo} alt="" className="w-full rounded-2xl object-cover" />}
-            <p className="text-sm">{s.text}</p>
+            <Bullets items={s.text.split("\n")} className="text-sm" />
           </div>
         ))}
       </section>
