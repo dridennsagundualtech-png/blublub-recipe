@@ -12,6 +12,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "A friendly cooking teacher for Filipino dishes, baking and light meals, with step-by-step Cook Mode." },
       { property: "og:title", content: "Luto Lab: your patient kitchen teacher" },
       { property: "og:description", content: "Cook adobo, bake pandesal and eat light with guided Cook Mode." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

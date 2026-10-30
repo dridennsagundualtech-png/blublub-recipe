@@ -10,6 +10,8 @@ export const Route = createFileRoute("/tracker")({
       { name: "description", content: "Set a daily calorie target and log the recipes you ate today." },
       { property: "og:title", content: "Calorie Tracker | Luto Lab" },
       { property: "og:description", content: "Simple daily calorie log from your recipes." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Tracker,

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/recipes/$id")({
       { name: "description", content: loaderData?.blurb ?? "Step-by-step recipe" },
       { property: "og:title", content: loaderData ? `${loaderData.name} | Luto Lab` : "Recipe" },
       { property: "og:description", content: loaderData?.blurb ?? "Step-by-step recipe" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Detail,
@@ -114,7 +116,7 @@ function Detail() {
           <p><b>🔁 Substitutes:</b> {r.subs}</p>
         </section>
 
-          <Link to="/cook/$id" params={{ id: r.id }} className="btn-pill btn-primary sticky bottom-24 w-full !py-4 text-lg">👩‍🍳 Start Cook Mode</Link>
+          <Link to="/cook/$id" params={{ id: r.id }} search={{ servings: serv, metric }} className="btn-pill btn-primary sticky bottom-24 w-full !py-4 text-lg">👩‍🍳 Start Cook Mode</Link>
       </div>
     </div>
   );
