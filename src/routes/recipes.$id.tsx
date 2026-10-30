@@ -59,6 +59,12 @@ function Detail() {
           <p className="mt-1 text-sm">Protein {r.protein}g · Carbs {r.carbs}g · Fat {r.fat}g</p>
           <button onClick={() => logEaten(r.id, r.kcal)} className="btn-pill mt-3 bg-card !py-2 text-sm">🍴 I ate 1 serving</button>
         </div>
+        {r.keepsDays && (
+          <div className="card-bubbly flex items-center gap-3 bg-mint p-4">
+            <span className="text-3xl">🧊</span>
+            <div className="text-sm"><b>Keeps for {r.keepsDays} days</b><br />{r.storage}</div>
+          </div>
+        )}
         {swap && (
           <Link to="/recipes/$id" params={{ id: swap.id }} className="card-bubbly flex items-center gap-3 bg-mint p-4">
             <span className="text-3xl">{swap.emoji}</span>

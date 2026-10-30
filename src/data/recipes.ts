@@ -1,8 +1,9 @@
 import catFilipino from "@/assets/cat-filipino.jpg";
 import catBaking from "@/assets/cat-baking.jpg";
 import catLight from "@/assets/cat-light.jpg";
+import catMealprep from "@/assets/cat-mealprep.jpg";
 
-export type Category = "filipino" | "baking" | "light";
+export type Category = "filipino" | "baking" | "light" | "mealprep";
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 export type Section = "meat" | "vegetables" | "baking" | "pantry" | "dairy";
 
@@ -41,12 +42,16 @@ export interface Recipe {
   where: string;
   subs: string;
   lighterSwap?: string | undefined;
+  /** Meal prep: how many days it keeps in the fridge */
+  keepsDays?: number | undefined;
+  storage?: string | undefined;
 }
 
 export const categories: { id: Category; name: string; emoji: string; image: string; tagline: string }[] = [
   { id: "filipino", name: "Filipino Cuisine", emoji: "🍲", image: catFilipino, tagline: "Lutong bahay classics" },
   { id: "baking", name: "Baking", emoji: "🧁", image: catBaking, tagline: "Breads & sweet treats" },
   { id: "light", name: "Light Meals", emoji: "🥗", image: catLight, tagline: "Calorie-smart favorites" },
+  { id: "mealprep", name: "Meal Prep", emoji: "🍱", image: catMealprep, tagline: "Cook once, eat for days" },
 ];
 
 const recipeImgs = import.meta.glob<string>("../assets/recipes/*.jpg", { eager: true, import: "default" });
@@ -432,6 +437,79 @@ export const recipes: Recipe[] = [
       s("Season and top with spring onions.", "Toasted garlic on top is a must!", "🧅"),
     ],
     ...base,
+  },
+  // ---------- MEAL PREP ----------
+  {
+    id: "chicken-burritos", name: "Freezer Chicken Burritos", category: "mealprep", emoji: "🌯", blurb: "Wrap a batch, reheat any day in minutes.",
+    prep: 20, cook: 20, servings: 8, difficulty: "Beginner", kcal: 480, protein: 30, carbs: 52, fat: 16,
+    equipment: ["🍳 Pan", "🥣 Bowl", "🧊 Foil or freezer bags"],
+    ingredients: [i("chicken breast, diced", 0.6, "kg", 600, "g", "meat"), i("cooked rice", 3, "cups", 480, "g", "pantry"), i("canned black or red beans, drained", 1, "can", 400, "g", "pantry"), i("corn kernels", 1, "cup", 150, "g", "vegetables"), i("grated cheese", 1.5, "cups", 150, "g", "dairy"), i("large flour tortillas", 8, "pcs", 8, "pcs", "baking"), i("taco seasoning or paprika + cumin", 2, "tbsp", 16, "g", "pantry"), onion(), oil(1)],
+    steps: [
+      s("Cook onion and chicken in oil with the seasoning until no longer pink.", "Let the filling cool before wrapping, or the tortillas get soggy.", "🍗", 10, "doneness"),
+      s("Mix chicken with rice, beans and corn. Spoon onto tortillas and top with cheese.", "Don't overfill: about ¾ cup per burrito.", "🥣"),
+      s("Fold in the sides, roll tightly, and wrap each in foil. Chill or freeze.", "To reheat: unwrap, microwave 2 min, flip, 1 min more.", "🌯"),
+    ],
+    ...base, subs: "Use ground pork or leftover adobo flakes instead of chicken.", keepsDays: 5, storage: "4–5 days in the fridge, up to 3 months frozen.",
+  },
+  {
+    id: "teriyaki-bowls", name: "Chicken Teriyaki Rice Bowls", category: "mealprep", emoji: "🍱", blurb: "Sweet-savory chicken, rice and veggies, boxed for the week.",
+    prep: 15, cook: 25, servings: 5, difficulty: "Beginner", kcal: 520, protein: 34, carbs: 62, fat: 12,
+    equipment: ["🍳 Pan", "🍚 Rice cooker", "🍱 5 containers"],
+    ingredients: [i("chicken thigh, sliced", 0.75, "kg", 750, "g", "meat"), i("soy sauce", 0.33, "cup", 80, "ml", "pantry"), i("brown sugar", 3, "tbsp", 40, "g", "pantry"), i("cornstarch + 3 tbsp water", 1, "tbsp", 8, "g", "pantry"), garlic(4), i("uncooked rice", 2.5, "cups", 460, "g", "pantry"), i("broccoli florets", 3, "cups", 270, "g", "vegetables"), i("carrots, sliced", 2, "pcs", 200, "g", "vegetables")],
+    steps: [
+      s("Cook the rice. Steam or blanch broccoli and carrots for 3 minutes.", "Slightly undercook veggies so they stay crisp after reheating.", "🥦", 3),
+      s("Brown the chicken, then add soy, sugar, garlic and the cornstarch slurry until glossy.", "Sauce thickens fast, so keep stirring.", "🍗", 12, "doneness"),
+      s("Divide rice, veggies and chicken into containers. Cool, then cover and chill.", "Cool for 30 min before lidding to avoid steam and sogginess.", "🍱"),
+    ],
+    ...base, keepsDays: 4, storage: "Up to 4 days in the fridge.",
+  },
+  {
+    id: "adobo-flakes-bowls", name: "Adobo Flakes Garlic Rice Bowls", category: "mealprep", emoji: "🧄", blurb: "Crispy shredded adobo that keeps well all week.",
+    prep: 10, cook: 50, servings: 5, difficulty: "Beginner", kcal: 560, protein: 32, carbs: 58, fat: 22,
+    equipment: ["🍲 Pot", "🍳 Pan", "🍱 Containers"],
+    ingredients: [i("chicken or pork, cubed", 0.75, "kg", 750, "g", "meat"), i("soy sauce", 0.5, "cup", 120, "ml", "pantry"), i("vinegar", 0.5, "cup", 120, "ml", "pantry"), garlic(12), i("bay leaves", 3, "pcs", 3, "pcs", "pantry"), i("day-old rice", 5, "cups", 800, "g", "pantry"), i("eggs (optional, cook fresh)", 5, "pcs", 5, "pcs", "dairy"), oil(3)],
+    steps: [
+      s("Simmer the meat with soy, vinegar, half the garlic and bay leaves until tender and dry.", "Vinegar is a natural preservative, so adobo keeps for days.", "🍲", 35),
+      s("Shred the meat with two forks, then fry in oil until crispy.", "The drier and crispier, the longer it keeps.", "🍳", 10),
+      s("Fry the rest of the garlic, toss with rice, and pack with the flakes.", "Store toasted garlic separately to keep it crunchy.", "🍚", 5, "saute"),
+    ],
+    ...base, keepsDays: 7, storage: "Flakes keep up to 7 days in the fridge; rice 4–5 days.",
+  },
+  {
+    id: "overnight-oats", name: "Mango Overnight Oats", category: "mealprep", emoji: "🥭", blurb: "No-cook breakfast jars, ready when you wake up.",
+    prep: 10, cook: 0, servings: 4, difficulty: "Beginner", kcal: 320, protein: 12, carbs: 52, fat: 8,
+    equipment: ["🫙 4 jars", "🥣 Bowl"],
+    ingredients: [i("rolled oats", 2, "cups", 180, "g", "pantry"), i("milk", 2, "cups", 480, "ml", "dairy"), i("plain yogurt", 1, "cup", 240, "g", "dairy"), i("chia seeds", 2, "tbsp", 24, "g", "pantry"), i("honey", 2, "tbsp", 42, "g", "pantry"), i("ripe mango, diced", 2, "pcs", 400, "g", "vegetables")],
+    steps: [
+      s("Stir oats, milk, yogurt, chia and honey together.", "Chia makes it thick and creamy overnight.", "🥣"),
+      s("Spoon into jars and top with mango.", "Leave a little space on top for stirring.", "🫙"),
+      s("Cover and chill overnight. Eat cold or warm.", "Add a splash of milk if it gets too thick.", "🌙"),
+    ],
+    ...base, keepsDays: 4, storage: "Up to 4 days in the fridge.",
+  },
+  {
+    id: "beef-chili", name: "Big-Batch Beef & Bean Chili", category: "mealprep", emoji: "🌶️", blurb: "One pot, many meals: over rice, in wraps, or on its own.",
+    prep: 15, cook: 45, servings: 6, difficulty: "Beginner", kcal: 430, protein: 32, carbs: 34, fat: 18,
+    equipment: ["🍲 Big pot", "🍱 Containers"],
+    ingredients: [i("ground beef", 0.75, "kg", 750, "g", "meat"), onion(2), garlic(5), i("bell pepper, diced", 1, "pcs", 150, "g", "vegetables"), i("crushed tomatoes", 2, "cans", 800, "g", "pantry"), i("canned beans, drained", 2, "cans", 800, "g", "pantry"), i("chili powder + cumin", 2, "tbsp", 16, "g", "pantry"), oil(1)],
+    steps: [
+      s("Sauté onion, garlic and bell pepper, then brown the beef.", "Drain extra fat for a lighter chili.", "🥩", 8, "saute"),
+      s("Add tomatoes, beans and spices. Simmer, stirring now and then.", "Chili tastes even better on day 2!", "🍲", 35),
+      s("Cool, then portion into containers. Fridge or freeze.", "Freeze flat in bags so they thaw fast.", "🍱"),
+    ],
+    ...base, keepsDays: 5, storage: "4–5 days in the fridge, 3 months frozen.",
+  },
+  {
+    id: "pancit-bihon-prep", name: "Chicken Pancit Bihon Boxes", category: "mealprep", emoji: "🥡", blurb: "Lunchbox pancit that reheats beautifully.",
+    prep: 20, cook: 20, servings: 5, difficulty: "Beginner", kcal: 410, protein: 22, carbs: 60, fat: 9,
+    equipment: ["🍳 Wok", "🍱 Containers"],
+    ingredients: [i("rice noodles (bihon)", 0.5, "kg", 500, "g", "pantry"), i("chicken breast, sliced", 0.4, "kg", 400, "g", "meat"), i("cabbage, shredded", 3, "cups", 210, "g", "vegetables"), i("carrots, julienned", 1, "pcs", 100, "g", "vegetables"), i("soy sauce", 0.33, "cup", 80, "ml", "pantry"), i("chicken broth", 2, "cups", 480, "ml", "pantry"), garlic(5), onion(), oil(2)],
+    steps: [
+      s("Soak bihon in water until soft, then drain.", "Soaked, not boiled: it finishes cooking in the broth.", "💧", 10),
+      s("Sauté garlic, onion and chicken; add veggies, broth and soy.", "Keep veggies crunchy, since they soften on reheating.", "🥕", 8, "saute"),
+      s("Toss in noodles until the broth is absorbed. Cool and pack with calamansi.", "Reheat with a tablespoon of water.", "🥡", 3),
+    ],
+    ...base, keepsDays: 3, storage: "2–3 days in the fridge.",
   },
 ];
 

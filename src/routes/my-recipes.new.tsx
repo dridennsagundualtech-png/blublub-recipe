@@ -1,3 +1,4 @@
+import { Bullets } from "@/components/Bullets";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { compressImage, getMy, saveMy, type MyStep } from "@/lib/myRecipes";
@@ -99,6 +100,7 @@ function Editor() {
       <section className="card-bubbly space-y-2 p-4">
         <h2 className="text-xl font-bold">🧺 Ingredients</h2>
         <textarea value={ingredients} onChange={(e) => setIngredients(e.target.value)} rows={5} placeholder={"One per line, e.g.\n1 kg chicken\n½ cup soy sauce"} className={field} />
+        <Bullets items={ingredients.split("\n")} className="rounded-2xl bg-muted/50 p-3 text-sm" />
       </section>
 
       <section className="space-y-3">
@@ -113,7 +115,8 @@ function Editor() {
                 {steps.length > 1 && <button type="button" onClick={() => setSteps((a) => a.filter((_, j) => j !== i))} className="btn-pill bg-muted !px-2 !py-1 text-xs" aria-label="Delete step">🗑️</button>}
               </div>
             </div>
-            <textarea value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} rows={3} placeholder="What to do in this step…" className={field} />
+            <textarea value={s.text} onChange={(e) => setStep(i, { text: e.target.value })} rows={3} placeholder={"What to do, one action per line, e.g.\nHeat the oil\nAdd garlic"} className={field} />
+            {s.text.includes("\n") && <Bullets items={s.text.split("\n")} className="rounded-2xl bg-muted/50 p-3 text-sm" />}
             <PhotoPick value={s.photo} onChange={(v) => setStep(i, { photo: v })} label="Add step photo" />
           </div>
         ))}
