@@ -1,3 +1,6 @@
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/geist/wght.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -5,14 +8,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Fredoka", ui-rounded, sans-serif;
-  --font-sans: "Nunito", ui-rounded, sans-serif;
-  --radius-sm: calc(var(--radius) - 8px);
-  --radius-md: calc(var(--radius) - 4px);
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
-  --radius-2xl: calc(var(--radius) + 12px);
-  --radius-3xl: calc(var(--radius) + 20px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -32,124 +35,166 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-peach: var(--peach);
-  --color-butter: var(--butter);
-  --color-mint: var(--mint);
-  --color-terracotta: var(--terracotta);
-  --color-ink: var(--ink);
-  --shadow-soft: 0 8px 24px -10px color-mix(in oklab, var(--terracotta) 35%, transparent);
-  --shadow-pop: 0 4px 0 0 color-mix(in oklab, var(--terracotta) 55%, transparent);
+  --color-tint: var(--tint);
+  --color-herb: var(--herb);
+  --shadow-lift: 0 1px 2px color-mix(in oklab, var(--shadow-hue) 10%, transparent),
+    0 12px 32px -16px color-mix(in oklab, var(--shadow-hue) 28%, transparent);
 }
 
+/* One warm neutral family + a single tomato accent. --herb is only for the "light meal" tag. */
 :root {
-  --radius: 1.25rem;
-  --background: oklch(0.975 0.018 85);
-  --foreground: oklch(0.32 0.04 40);
-  --ink: oklch(0.32 0.04 40);
-  --card: oklch(0.995 0.008 85);
-  --card-foreground: oklch(0.32 0.04 40);
-  --popover: oklch(0.995 0.008 85);
-  --popover-foreground: oklch(0.32 0.04 40);
-  --primary: oklch(0.68 0.13 40);
-  --primary-foreground: oklch(0.99 0.01 85);
-  --secondary: oklch(0.93 0.06 160);
-  --secondary-foreground: oklch(0.35 0.06 160);
-  --muted: oklch(0.94 0.025 75);
-  --muted-foreground: oklch(0.52 0.04 45);
-  --accent: oklch(0.93 0.08 95);
-  --accent-foreground: oklch(0.38 0.06 70);
-  --destructive: oklch(0.62 0.2 20);
+  --radius: 0.875rem;
+  --background: oklch(0.974 0.007 80);
+  --foreground: oklch(0.22 0.014 50);
+  --card: oklch(0.992 0.004 80);
+  --card-foreground: oklch(0.22 0.014 50);
+  --popover: oklch(0.992 0.004 80);
+  --popover-foreground: oklch(0.22 0.014 50);
+  --primary: oklch(0.57 0.155 33);
+  --primary-foreground: oklch(0.985 0.006 80);
+  --secondary: oklch(0.942 0.009 75);
+  --secondary-foreground: oklch(0.26 0.014 50);
+  --muted: oklch(0.942 0.009 75);
+  --muted-foreground: oklch(0.5 0.014 55);
+  --accent: oklch(0.935 0.03 40);
+  --accent-foreground: oklch(0.42 0.12 33);
+  --tint: oklch(0.945 0.028 42);
+  --herb: oklch(0.5 0.07 145);
+  --destructive: oklch(0.55 0.19 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.03 70);
-  --input: oklch(0.9 0.03 70);
-  --ring: oklch(0.68 0.13 40);
-  --peach: oklch(0.88 0.07 50);
-  --butter: oklch(0.93 0.09 95);
-  --mint: oklch(0.9 0.07 160);
-  --terracotta: oklch(0.68 0.13 40);
+  --border: oklch(0.905 0.01 70);
+  --input: oklch(0.88 0.012 70);
+  --ring: oklch(0.57 0.155 33);
+  --shadow-hue: oklch(0.35 0.04 45);
 }
 
 .dark {
-  --background: oklch(0.22 0.02 40);
-  --foreground: oklch(0.93 0.02 80);
-  --ink: oklch(0.93 0.02 80);
-  --card: oklch(0.27 0.025 40);
-  --card-foreground: oklch(0.93 0.02 80);
-  --popover: oklch(0.27 0.025 40);
-  --popover-foreground: oklch(0.93 0.02 80);
-  --primary: oklch(0.74 0.1 40);
-  --primary-foreground: oklch(0.2 0.02 40);
-  --secondary: oklch(0.38 0.05 160);
-  --secondary-foreground: oklch(0.92 0.04 160);
-  --muted: oklch(0.31 0.02 40);
-  --muted-foreground: oklch(0.72 0.03 60);
-  --accent: oklch(0.42 0.05 90);
-  --accent-foreground: oklch(0.93 0.05 95);
-  --border: oklch(0.36 0.02 40);
-  --input: oklch(0.36 0.02 40);
-  --ring: oklch(0.74 0.1 40);
-  --peach: oklch(0.45 0.06 50);
-  --butter: oklch(0.47 0.06 95);
-  --mint: oklch(0.44 0.05 160);
-  --terracotta: oklch(0.74 0.1 40);
+  --background: oklch(0.175 0.008 50);
+  --foreground: oklch(0.94 0.008 80);
+  --card: oklch(0.215 0.009 50);
+  --card-foreground: oklch(0.94 0.008 80);
+  --popover: oklch(0.215 0.009 50);
+  --popover-foreground: oklch(0.94 0.008 80);
+  --primary: oklch(0.69 0.14 36);
+  --primary-foreground: oklch(0.17 0.01 50);
+  --secondary: oklch(0.255 0.009 50);
+  --secondary-foreground: oklch(0.92 0.008 80);
+  --muted: oklch(0.255 0.009 50);
+  --muted-foreground: oklch(0.68 0.012 65);
+  --accent: oklch(0.3 0.04 36);
+  --accent-foreground: oklch(0.86 0.07 40);
+  --tint: oklch(0.27 0.03 38);
+  --herb: oklch(0.74 0.08 145);
+  --border: oklch(0.29 0.009 50);
+  --input: oklch(0.33 0.01 50);
+  --ring: oklch(0.69 0.14 36);
+  --shadow-hue: oklch(0.05 0.01 50);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
-    --background: oklch(0.22 0.02 40);
-    --foreground: oklch(0.93 0.02 80);
-    --ink: oklch(0.93 0.02 80);
-    --card: oklch(0.27 0.025 40);
-    --card-foreground: oklch(0.93 0.02 80);
-    --primary: oklch(0.74 0.1 40);
-    --primary-foreground: oklch(0.2 0.02 40);
-    --secondary: oklch(0.38 0.05 160);
-    --secondary-foreground: oklch(0.92 0.04 160);
-    --muted: oklch(0.31 0.02 40);
-    --muted-foreground: oklch(0.72 0.03 60);
-    --accent: oklch(0.42 0.05 90);
-    --accent-foreground: oklch(0.93 0.05 95);
-    --border: oklch(0.36 0.02 40);
-    --peach: oklch(0.45 0.06 50);
-    --butter: oklch(0.47 0.06 95);
-    --mint: oklch(0.44 0.05 160);
-    --terracotta: oklch(0.74 0.1 40);
+    --background: oklch(0.175 0.008 50);
+    --foreground: oklch(0.94 0.008 80);
+    --card: oklch(0.215 0.009 50);
+    --card-foreground: oklch(0.94 0.008 80);
+    --popover: oklch(0.215 0.009 50);
+    --popover-foreground: oklch(0.94 0.008 80);
+    --primary: oklch(0.69 0.14 36);
+    --primary-foreground: oklch(0.17 0.01 50);
+    --secondary: oklch(0.255 0.009 50);
+    --secondary-foreground: oklch(0.92 0.008 80);
+    --muted: oklch(0.255 0.009 50);
+    --muted-foreground: oklch(0.68 0.012 65);
+    --accent: oklch(0.3 0.04 36);
+    --accent-foreground: oklch(0.86 0.07 40);
+    --tint: oklch(0.27 0.03 38);
+    --herb: oklch(0.74 0.08 145);
+    --border: oklch(0.29 0.009 50);
+    --input: oklch(0.33 0.01 50);
+    --ring: oklch(0.69 0.14 36);
+    --shadow-hue: oklch(0.05 0.01 50);
   }
 }
 
 @layer base {
   * { border-color: var(--color-border); -webkit-tap-highlight-color: transparent; }
-  body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
-  h1, h2, h3, h4 { font-family: var(--font-display); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background); color: var(--color-foreground);
+    font-family: var(--font-sans); font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Paper grain so the background isn't sterile flat color. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }
 }
 
-@utility card-bubbly {
+@utility surface {
   background: var(--color-card);
-  border-radius: var(--radius-2xl);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
 }
-@utility btn-pill {
+@utility lift { box-shadow: var(--shadow-lift); }
+@utility eyebrow {
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+@utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  border-radius: 9999px; font-weight: 800; font-family: var(--font-display);
-  padding: 0.75rem 1.25rem; transition: transform 0.15s cubic-bezier(.34,1.56,.64,1);
-  &:active { transform: scale(0.92); }
+  border-radius: var(--radius-md); font-weight: 550; font-size: 0.9375rem;
+  padding: 0.75rem 1.125rem; user-select: none;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms, color 180ms, opacity 180ms;
+  &:active:not(:disabled) { transform: scale(0.97); }
+  &:disabled { opacity: 0.4; }
 }
 @utility btn-primary {
-  background: var(--color-primary); color: var(--color-primary-foreground); box-shadow: var(--shadow-pop);
+  background: var(--color-primary); color: var(--color-primary-foreground);
+  &:hover:not(:disabled) { background: color-mix(in oklab, var(--color-primary) 90%, black); }
+}
+@utility btn-quiet {
+  background: var(--color-muted); color: var(--color-foreground);
+  &:hover:not(:disabled) { background: color-mix(in oklab, var(--color-muted) 85%, var(--color-foreground)); }
+}
+@utility btn-icon {
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), background-color 180ms;
+  &:active { transform: scale(0.92); }
+}
+@utility chip {
+  display: inline-flex; align-items: center; gap: 0.375rem; white-space: nowrap;
+  border-radius: 9999px; border: 1px solid var(--color-border);
+  padding: 0.4375rem 0.875rem; font-size: 0.8125rem; font-weight: 500;
+  color: var(--color-muted-foreground);
+  transition: background-color 180ms, color 180ms, border-color 180ms;
+  &[aria-pressed="true"] { background: var(--color-foreground); border-color: var(--color-foreground); color: var(--color-background); }
+}
+@utility field {
+  width: 100%; border-radius: var(--radius-md); border: 1px solid var(--color-input);
+  background: var(--color-card); padding: 0.75rem 0.875rem; font-size: 0.9375rem; outline: none;
+  transition: border-color 180ms, box-shadow 180ms;
+  &:focus { border-color: var(--color-ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-ring) 18%, transparent); }
 }
 @utility glass-bar {
-  background: color-mix(in oklab, var(--color-background) 75%, transparent);
-  backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--color-background) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(1.4);
 }
+@utility num { font-variant-numeric: tabular-nums; }
 
-@keyframes heart-pop { 0% { transform: scale(1) } 40% { transform: scale(1.45) } 100% { transform: scale(1) } }
-@keyframes wiggle { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-8deg) } 75% { transform: rotate(8deg) } }
-@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes heart-pop { 0% { transform: scale(1) } 40% { transform: scale(1.3) } 100% { transform: scale(1) } }
 @keyframes confetti-fall { 0% { transform: translateY(-10vh) rotate(0); opacity: 1 } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0.6 } }
 @keyframes slide-in { from { transform: translateX(var(--dir, 40px)); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes rise { from { transform: translateY(10px); opacity: 0 } to { transform: none; opacity: 1 } }
 
-@utility animate-heart { animation: heart-pop 0.4s ease; }
-@utility animate-wiggle { animation: wiggle 0.4s ease-in-out infinite; }
-@utility animate-float { animation: float 3s ease-in-out infinite; }
+@utility animate-heart { animation: heart-pop 0.35s ease; }
 @utility animate-confetti { animation: confetti-fall linear forwards; }
 @utility animate-slide { animation: slide-in 0.35s cubic-bezier(.2,.8,.2,1); }
+@utility animate-rise { animation: rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

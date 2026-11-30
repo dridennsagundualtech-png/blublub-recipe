@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Blublub Recipe</string>
+    <string name="title_activity_main">Blublub Recipe</string>
+    <string name="package_name">com.blublub.recipe</string>
+    <string name="custom_url_scheme">com.blublub.recipe</string>
+</resources>

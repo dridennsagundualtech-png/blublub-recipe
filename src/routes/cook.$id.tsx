@@ -8,7 +8,7 @@ import { cookingGuides, remainingSeconds, resolveAction } from "@/data/cooking-g
 import { scaleQty } from "@/lib/store";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Check, Clock, Pause, Play, RotateCcw, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Lightbulb, List, Pause, Play, RotateCcw, Star, X } from "lucide-react";
 
 export const Route = createFileRoute("/cook/$id")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -45,7 +45,7 @@ interface TimerState { deadline?: number; paused?: number; done?: boolean }
 const fmt = (n: number) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
 
 function Confetti() {
-  const colors = ["bg-peach", "bg-butter", "bg-mint", "bg-primary"];
+  const colors = ["bg-primary", "bg-foreground", "bg-primary/50", "bg-muted-foreground"];
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden">
       {Array.from({ length: 40 }).map((_, i) => (
@@ -106,15 +106,16 @@ function CookRecipe({ recipe: r }: { recipe: NonNullable<ReturnType<typeof getRe
 
   if (finished) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-5 px-6 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-5 px-6 text-center">
         <Confetti />
-        <Mascot size={150} />
-        <h1 className="text-4xl font-bold">Done! 🎉</h1>
-        <p className="text-muted-foreground">Amazing job, chef! You cooked {r.name}.</p>
-        <div className="flex gap-1 text-4xl">{[1, 2, 3, 4, 5].map((n) => <button key={n} onClick={() => setRating(n)} className="btn-pill !p-1">{n <= rating ? "⭐" : "☆"}</button>)}</div>
-        <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Personal notes (e.g. less salt next time)" className="card-bubbly w-full p-4 outline-none" rows={3} />
+        <Mascot size={96} className="!border-0 !p-0" />
+        <p className="eyebrow">Finished</p>
+        <h1 className="-mt-2 text-4xl">{r.name}, made.</h1>
+        <p className="text-muted-foreground">How did it turn out?</p>
+        <div role="radiogroup" aria-label="Rating" className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} role="radio" aria-checked={n === rating} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => setRating(n)} className="btn-icon"><Star className={`h-7 w-7 ${n <= rating ? "fill-primary text-primary" : "text-muted-foreground"}`} strokeWidth={1.5} /></button>)}</div>
+        <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Notes for next time, e.g. less salt" className="field" rows={3} />
         <button onClick={() => { update((s) => ({ ...s, completed: { ...s.completed, [r.id]: { rating, note, at: new Date().toISOString() } } })); nav({ to: "/recipes/$id", params: { id: r.id } }); }}
-          className="btn-pill btn-primary w-full !py-4 text-lg">Save & finish</button>
+          className="btn btn-primary w-full !py-4">Save and finish</button>
       </div>
     );
   }
@@ -134,18 +135,18 @@ function CookRecipe({ recipe: r }: { recipe: NonNullable<ReturnType<typeof getRe
   const basic = step.basic ? getBasic(step.basic) : undefined;
 
   return (
-    <div className="flex min-h-screen flex-col px-5 pb-6 pt-5"
+    <div className="flex min-h-dvh flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]"
       onTouchStart={(e) => (touch.current = e.touches[0]?.clientX ?? 0)}
       onTouchEnd={(e) => { if ((e.target as HTMLElement).closest("button, input, label")) return; const dx = (e.changedTouches[0]?.clientX ?? 0) - touch.current; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); }}>
       <div className="flex items-center gap-3">
-        <Link to="/recipes/$id" params={{ id: r.id }} className="btn-pill bg-muted !p-2.5">✕</Link>
-        <div className="h-3 flex-1 overflow-hidden rounded-full bg-muted">
+        <Link to="/recipes/$id" params={{ id: r.id }} aria-label="Exit cook mode" className="btn-icon bg-muted"><X className="h-5 w-5" /></Link>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
           <div className="h-full rounded-full bg-primary transition-all duration-500" style={{ width: `${((i + 1) / r.steps.length) * 100}%` }} />
         </div>
-        <span className="text-sm font-bold">{i + 1}/{r.steps.length}</span>
+        <span className="num text-sm text-muted-foreground">{i + 1}/{r.steps.length}</span>
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="mr-auto text-sm font-bold">{r.name} · {servings} servings</span>
+        <span className="mr-auto text-sm text-muted-foreground"><span className="font-medium text-foreground">{r.name}</span> · {servings} servings</span>
         <Button variant="outline" onClick={() => setShowIngredients(!showIngredients)} aria-expanded={showIngredients}><List /> Ingredients</Button>
         <Button variant="secondary" onClick={() => setMetric(!metric)}>{metric ? "Grams" : "Cups"}</Button>
       </div>
@@ -160,29 +161,29 @@ function CookRecipe({ recipe: r }: { recipe: NonNullable<ReturnType<typeof getRe
       </Button>)}
       <div key={i} className="animate-slide flex flex-1 flex-col gap-5 pt-6" style={{ ["--dir" as string]: `${dir * 40}px` }}>
         {stepImage(r.id, i) ? (
-          <img src={stepImage(r.id, i)} alt={step.text} className="card-bubbly aspect-[4/3] w-full object-cover" />
+          <img src={stepImage(r.id, i)} alt={step.text} className="aspect-[4/3] w-full rounded-2xl object-cover" />
         ) : (
-          <div className="card-bubbly grid aspect-[4/3] place-items-center bg-peach text-[7rem]">{step.emoji}</div>
+          <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-tint text-[6rem]">{step.emoji}</div>
         )}
         <div className="flex items-center justify-between gap-3">
-          <h1 className="font-display text-2xl font-semibold leading-snug">{guide?.title ?? step.text}</h1>
+          <h1 className="text-[1.75rem] leading-tight">{guide?.title ?? step.text}</h1>
           <span className="shrink-0 text-sm text-muted-foreground">{checked.length}/{actions.length} done</span>
         </div>
         <ol className="space-y-4">{actions.map((action, index) => <li key={index} className="flex items-start gap-3">
           <Checkbox id={`action-${i}-${index}`} className="mt-1 h-6 w-6" checked={checked.includes(index)} onCheckedChange={(value) => setChecks((current) => ({ ...current, [i]: value === true ? [...checked.filter((n) => n !== index), index] : checked.filter((n) => n !== index) }))} />
           <label htmlFor={`action-${i}-${index}`} className={`min-w-0 flex-1 cursor-pointer text-lg leading-relaxed ${checked.includes(index) ? "text-muted-foreground line-through" : ""}`}>
-            <span className="mr-1 font-bold text-primary">{index + 1}.</span> {resolveAction(action, r, servings, metric)}
+            <span className="num mr-1 font-medium text-primary">{index + 1}.</span> {resolveAction(action, r, servings, metric)}
           </label>
           {guide?.timerAfter === index && <Clock className="mt-1.5 h-5 w-5 shrink-0 text-primary" aria-label="Timed activity begins here" />}
         </li>)}</ol>
-        <div className="card-bubbly bg-mint p-4 text-base"><b>💡 Why this matters:</b> {step.tip}</div>
-        {basic && <Link to="/learn" hash={basic.id} className="text-sm font-bold text-primary underline">{basic.emoji} How to: {basic.title} →</Link>}
+        <div className="flex gap-3 rounded-xl bg-tint p-4 text-[0.9375rem]"><Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-accent-foreground" /><p><span className="font-medium">Why this matters.</span> {step.tip}</p></div>
+        {basic && <Link to="/learn" hash={basic.id} className="inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4">How to: {basic.title} <ArrowRight className="h-3.5 w-3.5" /></Link>}
         {step.timerMin && <section className="space-y-3 border-y py-4">
           <h2 className="flex items-center gap-2 text-lg font-bold"><Clock className="h-5 w-5" /> {step.timerMin}-minute {guide?.title.toLowerCase().includes("marinat") ? "marinating" : "step"} timer</h2>
           <p className="text-sm"><b>Start timing:</b> {guide?.timerStart ?? "After preparation, when the timed activity begins."}</p>
           {guide?.timerAfter !== undefined && !checked.includes(guide.timerAfter) && !timer && <p className="text-sm text-muted-foreground">Complete action {guide.timerAfter + 1} before starting.</p>}
-          {timer?.done ? <div className="space-y-2"><p role="status" className="font-bold">Time’s up! Check the food before moving on.</p><Button variant="secondary" onClick={() => setTimers((current) => ({ ...current, [i]: {} }))}><RotateCcw /> Reset timer</Button></div> : left !== undefined ? <div className="flex flex-wrap items-center gap-3">
-            <span role="timer" className="font-display text-3xl font-bold tabular-nums">{fmt(left)}</span>
+          {timer?.done ? <div className="space-y-2"><p role="status" className="font-medium text-primary">Time’s up. Check the food before moving on.</p><Button variant="secondary" onClick={() => setTimers((current) => ({ ...current, [i]: {} }))}><RotateCcw /> Reset timer</Button></div> : left !== undefined ? <div className="flex flex-wrap items-center gap-3">
+            <span role="timer" className="num font-display text-4xl">{fmt(left)}</span>
             {timer?.deadline !== undefined ? <Button variant="secondary" onClick={() => setTimers((current) => ({ ...current, [i]: { paused: remainingSeconds(timer.deadline ?? Date.now(), Date.now()) } }))}><Pause /> Pause</Button> : <Button onClick={startTimer}><Play /> Resume</Button>}
             <Button variant="outline" aria-label="Reset timer" title="Reset timer" size="icon" onClick={() => setTimers((current) => ({ ...current, [i]: {} }))}><RotateCcw /></Button>
           </div> : <Button className="h-auto w-full whitespace-normal py-4 text-lg" onClick={startTimer}><Play /> Start {step.timerMin}-min timer</Button>}
@@ -190,8 +191,8 @@ function CookRecipe({ recipe: r }: { recipe: NonNullable<ReturnType<typeof getRe
         </section>}
       </div>
       <div className="mt-6 grid grid-cols-2 gap-3">
-        <Button variant="secondary" disabled={i === 0} onClick={() => go(-1)} className="btn-pill h-auto !py-5 text-xl disabled:opacity-40">← Back</Button>
-        <Button onClick={() => go(1)} className="btn-pill h-auto !py-5 text-xl">{i === r.steps.length - 1 ? "Finish 🎉" : checked.length === actions.length ? <><Check /> Next</> : "Next →"}</Button>
+        <Button variant="secondary" disabled={i === 0} onClick={() => go(-1)} className="h-auto rounded-[var(--radius-md)] !py-4 text-base disabled:opacity-40"><ArrowLeft /> Back</Button>
+        <Button onClick={() => go(1)} className="h-auto rounded-[var(--radius-md)] !py-4 text-base">{i === r.steps.length - 1 ? "Finish" : checked.length === actions.length ? <><Check /> Next</> : <>Next <ArrowRight /></>}</Button>
       </div>
     </div>
   );
