@@ -15,12 +15,16 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("system");
   useEffect(() => setTheme(applyStoredTheme()), []);
   const pick = (t: Theme) => { localStorage.setItem(KEY, t); setTheme(applyStoredTheme()); };
-  const opts: [Theme, string][] = [["light", "☀️ Light"], ["dark", "🌙 Dark"], ["system", "📱 Auto"]];
+  const opts: [Theme, string][] = [["system", "System"], ["light", "Light"], ["dark", "Dark"]];
   return (
-    <div className="card-bubbly flex gap-2 p-2">
-      {opts.map(([t, l]) => (
-        <button key={t} onClick={() => pick(t)} className={`btn-pill flex-1 !px-2 !py-2 text-sm ${theme === t ? "btn-primary" : "bg-muted"}`}>{l}</button>
-      ))}
+    <div className="flex items-center justify-between gap-4 py-3">
+      <span className="text-sm font-medium">Appearance</span>
+      <div role="radiogroup" aria-label="Appearance" className="flex rounded-lg bg-muted p-0.5">
+        {opts.map(([t, l]) => (
+          <button key={t} role="radio" aria-checked={theme === t} onClick={() => pick(t)}
+            className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${theme === t ? "bg-card text-foreground lift" : "text-muted-foreground"}`}>{l}</button>
+        ))}
+      </div>
     </div>
   );
 }

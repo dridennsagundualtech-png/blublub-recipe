@@ -1,0 +1,5 @@
+{
+  "appId": "com.blublub.recipe",
+  "appName": "Blublub Recipe",
+  "webDir": ".output/public"
+}

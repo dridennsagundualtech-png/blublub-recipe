@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ArrowUpDown } from "lucide-react";
 import { convert, INGREDIENTS, UNITS } from "@/lib/convert";
 
 export function Converter() {
@@ -8,30 +9,37 @@ export function Converter() {
   const [ing, setIng] = useState("All-purpose flour");
   const n = parseFloat(amount);
   const result = Number.isFinite(n) ? convert(n, from, to, ing) : 0;
-  const sel = "w-full rounded-2xl border bg-card px-3 py-2.5 font-bold";
+  const unit = "rounded-md bg-transparent px-2 py-1 text-sm font-medium text-muted-foreground outline-none focus-visible:bg-muted";
 
   return (
-    <div className="card-bubbly space-y-3 bg-butter p-4">
-      <h2 className="font-display text-xl font-bold">⚖️ Measurement calculator</h2>
-      <select aria-label="Ingredient" value={ing} onChange={(e) => setIng(e.target.value)} className={sel}>
-        {Object.keys(INGREDIENTS).map((k) => <option key={k}>{k}</option>)}
-      </select>
-      <div className="grid grid-cols-[1fr_auto] gap-2">
-        <input aria-label="Amount" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} className={sel} />
-        <select aria-label="From unit" value={from} onChange={(e) => setFrom(e.target.value)} className={sel}>
-          {UNITS.map((u) => <option key={u}>{u}</option>)}
+    <div className="surface p-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-lg">Measurement converter</h2>
+        <select aria-label="Ingredient" value={ing} onChange={(e) => setIng(e.target.value)}
+          className="min-w-0 max-w-[55%] truncate rounded-md bg-muted px-2 py-1 text-xs font-medium outline-none">
+          {Object.keys(INGREDIENTS).map((k) => <option key={k}>{k}</option>)}
         </select>
       </div>
-      <div className="flex items-center justify-center">
-        <button onClick={() => { setFrom(to); setTo(from); }} className="btn-pill bg-card !px-4 !py-1.5 text-sm">⇅ Swap</button>
+      <div className="relative mt-3 divide-y rounded-lg border">
+        <div className="flex items-center gap-2 px-3 py-2.5">
+          <input aria-label="Amount" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)}
+            className="num min-w-0 flex-1 bg-transparent font-display text-2xl outline-none" />
+          <select aria-label="From unit" value={from} onChange={(e) => setFrom(e.target.value)} className={unit}>
+            {UNITS.map((u) => <option key={u}>{u}</option>)}
+          </select>
+        </div>
+        <div className="flex items-center gap-2 px-3 py-2.5">
+          <output className="num min-w-0 flex-1 font-display text-2xl text-primary">{result}</output>
+          <select aria-label="To unit" value={to} onChange={(e) => setTo(e.target.value)} className={unit}>
+            {UNITS.map((u) => <option key={u}>{u}</option>)}
+          </select>
+        </div>
+        <button aria-label="Swap units" onClick={() => { setFrom(to); setTo(from); }}
+          className="btn-icon absolute right-1/2 top-1/2 !h-8 !w-8 -translate-y-1/2 translate-x-1/2 border bg-card">
+          <ArrowUpDown className="h-3.5 w-3.5" />
+        </button>
       </div>
-      <div className="grid grid-cols-[1fr_auto] gap-2">
-        <div className="rounded-2xl bg-card px-3 py-2.5 font-display text-2xl font-bold">{result}</div>
-        <select aria-label="To unit" value={to} onChange={(e) => setTo(e.target.value)} className={sel}>
-          {UNITS.map((u) => <option key={u}>{u}</option>)}
-        </select>
-      </div>
-      <p className="text-xs text-muted-foreground">Cups ↔ grams depends on the ingredient, so pick it first. Results are close estimates.</p>
+      <p className="mt-2.5 text-xs text-muted-foreground">Cup-to-gram depends on the ingredient. Results are close estimates.</p>
     </div>
   );
 }
